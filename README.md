@@ -314,7 +314,8 @@ evu3_geotask-ionic-sepulveda-daniel/
 ├── android/                                 # Proyecto nativo Android (Capacitor 6 + Gradle)
 ├── docs/
 │   ├── arquitectura_sistema.png             # Diagrama de arquitectura del sistema
-│   └── AUDITORIA_SEGURIDAD_OWASP.md         # Auditoría OWASP Mobile y pentesting ADB
+│   ├── AUDITORIA_SEGURIDAD_OWASP.md         # Auditoría OWASP Mobile y pentesting ADB
+│   └── PRUEBAS_Y_RESULTADOS.md              # Plan de pruebas y resultados obtenidos
 ├── emulators/
 │   ├── configs/                             # Perfiles JSON (Android 11, Android 14, iOS 17.4)
 │   └── scripts/                             # setup-android-emulators.sh, simulate-scenarios.sh, debug-profiler.sh
@@ -349,5 +350,6 @@ evu3_geotask-ionic-sepulveda-daniel/
 - **Dependencias residuales de Firebase:** Las 4 vulnerabilidades altas restantes en producción provienen de `firebase → @grpc/grpc-js`; su remediación requiere actualizar a una versión mayor (`firebase@13`) y validar compatibilidad antes de adoptarla.
 
 ### Documentos Incluidos en [`docs/`](docs/)
+- [`docs/PRUEBAS_Y_RESULTADOS.md`](docs/PRUEBAS_Y_RESULTADOS.md) — Plan de pruebas con resultados obtenidos (Jest, build, APIs, Firebase, seguridad) y casos en emulador.
 - [`docs/AUDITORIA_SEGURIDAD_OWASP.md`](docs/AUDITORIA_SEGURIDAD_OWASP.md) — Auditoría OWASP Mobile Top 10 y guía de pentesting ADB.
 - [`docs/arquitectura_sistema.png`](docs/arquitectura_sistema.png) — Diagrama de arquitectura del sistema.
