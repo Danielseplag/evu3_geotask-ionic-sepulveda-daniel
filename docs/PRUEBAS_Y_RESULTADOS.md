@@ -20,9 +20,9 @@ Cada caso indica **qué se ejecutó**, **la salida obtenida** y **el resultado e
 
 | Estado | Significado |
 | :--- | :--- |
-| ✅ **Ejecutada** | Prueba ejecutada en la fecha indicada; la salida transcrita es la obtenida. |
-| 🧪 **Automatizada** | Comportamiento verificado por una prueba automatizada (Jest) que se ejecutó y aprobó. |
-| 📱 **Manual en emulador** | Procedimiento de verificación manual en emulador Android, con el resultado esperado según el código fuente. |
+| **Ejecutada** | Prueba ejecutada en la fecha indicada; la salida transcrita es la obtenida. |
+| **Automatizada** | Comportamiento verificado por una prueba automatizada (Jest) que se ejecutó y aprobó. |
+| **Manual en emulador** | Procedimiento de verificación manual en emulador Android, con el resultado esperado según el código fuente. |
 
 ---
 
@@ -67,7 +67,7 @@ Cada caso indica **qué se ejecutó**, **la salida obtenida** y **el resultado e
 npx jest --verbose
 ```
 
-**Estado:** ✅ Ejecutada
+**Estado:** Ejecutada
 
 **Salida obtenida:**
 
@@ -122,7 +122,7 @@ Time:        25.125 s
 
 ### 4.1 Cobertura de código
 
-**Comando:** `npm test` (equivale a `jest --coverage`). **Estado:** ✅ Ejecutada
+**Comando:** `npm test` (equivale a `jest --coverage`). **Estado:** Ejecutada
 
 ```text
 File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
@@ -148,12 +148,12 @@ Todos los valores superan los umbrales mínimos definidos en `jest.config.js` (8
 
 | ID | Caso | Entrada simulada (mock de Capacitor) | Resultado esperado | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| CAM-01 | Captura con permiso concedido | `checkPermissions → granted`, `getPhoto → dataUrl` | Devuelve la foto con `quality: 80` y `width: 1024` | 🧪 Aprobada |
-| CAM-02 | Permiso en estado `prompt` | `checkPermissions → prompt`, `requestPermissions → granted` | Solicita permiso y luego captura | 🧪 Aprobada |
-| CAM-03 | Permiso denegado | `requestPermissions → denied` | Lanza `Error('Permiso de cámara denegado')` sin cerrar la app | 🧪 Aprobada |
-| GPS-01 | Ubicación en alta precisión | `getCurrentPosition → coords` | Devuelve lat/long, precisión y enlace OpenStreetMap | 🧪 Aprobada |
-| GPS-02 | *Timeout* del GPS | 1er intento rechaza por *timeout* | Reintenta con precisión balanceada (8 s) y devuelve coordenadas | 🧪 Aprobada |
-| GPS-03 | Permiso de ubicación denegado | `requestPermissions → denied` | Lanza `Error('Permiso de ubicación GPS denegado')` | 🧪 Aprobada |
+| CAM-01 | Captura con permiso concedido | `checkPermissions → granted`, `getPhoto → dataUrl` | Devuelve la foto con `quality: 80` y `width: 1024` | Aprobada |
+| CAM-02 | Permiso en estado `prompt` | `checkPermissions → prompt`, `requestPermissions → granted` | Solicita permiso y luego captura | Aprobada |
+| CAM-03 | Permiso denegado | `requestPermissions → denied` | Lanza `Error('Permiso de cámara denegado')` sin cerrar la app | Aprobada |
+| GPS-01 | Ubicación en alta precisión | `getCurrentPosition → coords` | Devuelve lat/long, precisión y enlace OpenStreetMap | Aprobada |
+| GPS-02 | *Timeout* del GPS | 1er intento rechaza por *timeout* | Reintenta con precisión balanceada (8 s) y devuelve coordenadas | Aprobada |
+| GPS-03 | Permiso de ubicación denegado | `requestPermissions → denied` | Lanza `Error('Permiso de ubicación GPS denegado')` | Aprobada |
 
 ---
 
@@ -165,7 +165,7 @@ Todos los valores superan los umbrales mínimos definidos en `jest.config.js` (8
 npm run build
 ```
 
-**Estado:** ✅ Ejecutada
+**Estado:** Ejecutada
 
 **Salida obtenida (resumen):**
 
@@ -199,7 +199,7 @@ npx cap sync android
 [info] Sync finished in 0.24s
 ```
 
-**Estado:** ✅ Ejecutada. Los 5 plugins nativos quedaron registrados en el proyecto Android.
+**Estado:** Ejecutada. Los 5 plugins nativos quedaron registrados en el proyecto Android.
 
 ---
 
@@ -209,7 +209,7 @@ Las peticiones replican exactamente las que realiza la app (`ApiSyncService`) y 
 
 ### API-01 — Sincronización de una tarea (`POST /todos`)
 
-**Estado:** ✅ Ejecutada
+**Estado:** Ejecutada
 
 ```bash
 curl -X POST https://jsonplaceholder.typicode.com/todos \
@@ -232,7 +232,7 @@ curl -X POST https://jsonplaceholder.typicode.com/todos \
 
 ### API-02 — Importación de tareas externas (`GET /todos?_limit=3`)
 
-**Estado:** ✅ Ejecutada
+**Estado:** Ejecutada
 
 ```json
 [
@@ -246,7 +246,7 @@ curl -X POST https://jsonplaceholder.typicode.com/todos \
 
 ### API-03 — Enriquecimiento climático de la ubicación (Open-Meteo)
 
-**Estado:** ✅ Ejecutada (coordenadas de prueba: Maipú, Santiago)
+**Estado:** Ejecutada (coordenadas de prueba: Maipú, Santiago)
 
 ```bash
 curl "https://api.open-meteo.com/v1/forecast?latitude=-33.5106&longitude=-70.7573&current_weather=true"
@@ -263,7 +263,7 @@ curl "https://api.open-meteo.com/v1/forecast?latitude=-33.5106&longitude=-70.757
 
 ### AUTH-01 — Disponibilidad de Firebase Authentication
 
-**Estado:** ✅ Ejecutada
+**Estado:** Ejecutada
 
 Se envió un inicio de sesión con una cuenta inexistente al endpoint de Firebase (`identitytoolkit.googleapis.com/v1/accounts:signInWithPassword`) usando la `apiKey` del proyecto `evu3-firebase`:
 
@@ -280,14 +280,14 @@ HTTP 400
 
 **Procedimiento común:** `npm run build` → `npx cap sync android` → `npx cap open android` → **Run** en *Pixel 7 API 34*.
 
-**Estado de todos los casos:** 📱 Manual en emulador. El resultado esperado se deriva del código fuente, y la lógica de cada caso está respaldada por la prueba automatizada indicada.
+**Estado de todos los casos:** Manual en emulador. El resultado esperado se deriva del código fuente, y la lógica de cada caso está respaldada por la prueba automatizada indicada.
 
 | ID | Caso | Pasos | Resultado esperado | Respaldo automatizado |
 | :--- | :--- | :--- | :--- | :--- |
 | E-01 | Registro con contraseña débil | Correo `daniel.sepulveda@ipss.cl`, clave `abc` → **Crear cuenta** | Mensaje: *"La contraseña debe tener mínimo 8 caracteres e incluir letras y números."* No se crea la cuenta. | `auth.service.spec` — contraseñas débiles |
 | E-02 | Registro válido en Firebase | **Rellenar datos de prueba** → **Crear cuenta** | Redirige a `/tasks`. El usuario aparece en *Firebase Console → Authentication → Users*. | `auth.service.spec` — `createUserWithEmailAndPassword` |
 | E-03 | Protección de ruta | Abrir `/tasks` sin sesión | `authGuard` redirige a `/login` | `storage-network-guard.spec` — guard |
-| E-04 | Cámara: permiso y captura | **Capturar foto** → *Allow* → *Take Picture* → ✓ | Diálogo nativo de permiso; vista previa; mensaje *"Fotografía capturada y optimizada para la tarea."* | `camera.service.spec` (CAM-01 a 03) |
+| E-04 | Cámara: permiso y captura | **Capturar foto** → *Allow* → *Take Picture* → | Diálogo nativo de permiso; vista previa; mensaje *"Fotografía capturada y optimizada para la tarea."* | `camera.service.spec` (CAM-01 a 03) |
 | E-05 | GPS con ubicación simulada | En el emulador: *Extended controls → Location* `-33.5106, -70.7573` → **Obtener GPS** | Mensaje *"Ubicación GPS adjunta (-33.5106, -70.7573)."*, enlace OpenStreetMap y clima | `geolocation.service.spec` (GPS-01 a 03) |
 | E-06 | Guardar tarea cifrada | Título "Inspección en terreno" → **Guardar tarea** | La tarea aparece en la lista con foto, ubicación y estado `pending` → `synced` | `crypto-security.service.spec` — AES-256-GCM |
 | E-07 | Modo sin conexión | Activar **modo avión** → crear tarea → desactivar | Queda en `pending`; al volver la red se sincroniza sola (al reconectar o cada 30 s) | `api-sync.service.spec` — cola offline |
@@ -308,7 +308,7 @@ El script `emulators/scripts/simulate-scenarios.sh` automatiza estas condiciones
 
 ### 7.2 Suite E2E con Appium (`tests/appium/task-peripherals.e2e.spec.ts`)
 
-**Comando:** `npm run e2e:android`. Requiere Appium 2, el driver `uiautomator2` y el emulador encendido. **Estado:** 📱 Preparada para el emulador.
+**Comando:** `npm run e2e:android`. Requiere Appium 2, el driver `uiautomator2` y el emulador encendido. **Estado:** Preparada para el emulador.
 
 | # | Caso E2E | Validación |
 | :--- | :--- | :--- |
@@ -330,11 +330,11 @@ La suite alterna los contextos `NATIVE_APP` (diálogos de permisos de Android) y
 
 | ID | Control (OWASP Mobile) | Verificación | Evidencia | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| SEC-01 | M3 Autenticación insegura | Firebase Auth, contraseña ≥ 8 caracteres con letras y números, expiración de sesión (15 min en prod) y `authGuard` | 12 pruebas de `auth.service.spec` + AUTH-01 | 🧪 / ✅ |
-| SEC-02 | M9 Almacenamiento inseguro | AES-256-GCM, clave PBKDF2-SHA256 (150 000 iteraciones en prod), IV de 96 bits, hash SHA-256 por tarea | `crypto-security.service.spec`, `storage-network-guard.spec` (detección de manipulación GCM) | 🧪 Aprobada |
-| SEC-03 | M4 Validación de entradas | `sanitizeInput()` neutraliza `<script>`, `javascript:` y `data:text/html`; CSP `script-src 'self'` | Prueba de importación con payload malicioso | 🧪 Aprobada |
-| SEC-04 | M5 Comunicación insegura | Solo endpoints `https://`, `androidScheme: 'https'`, `cleartext: false` | Revisión de `capacitor.config.ts` y `environment.prod.ts` | ✅ Verificada |
-| HARD-01 | M8 Mala configuración | `android:allowBackup="false"` y permisos mínimos explícitos (internet, red, cámara, imágenes, ubicación) | `AndroidManifest.xml` | ✅ Verificada |
+| SEC-01 | M3 Autenticación insegura | Firebase Auth, contraseña ≥ 8 caracteres con letras y números, expiración de sesión (15 min en prod) y `authGuard` | 12 pruebas de `auth.service.spec` + AUTH-01 | Automatizada / Ejecutada |
+| SEC-02 | M9 Almacenamiento inseguro | AES-256-GCM, clave PBKDF2-SHA256 (150 000 iteraciones en prod), IV de 96 bits, hash SHA-256 por tarea | `crypto-security.service.spec`, `storage-network-guard.spec` (detección de manipulación GCM) | Aprobada |
+| SEC-03 | M4 Validación de entradas | `sanitizeInput()` neutraliza `<script>`, `javascript:` y `data:text/html`; CSP `script-src 'self'` | Prueba de importación con payload malicioso | Aprobada |
+| SEC-04 | M5 Comunicación insegura | Solo endpoints `https://`, `androidScheme: 'https'`, `cleartext: false` | Revisión de `capacitor.config.ts` y `environment.prod.ts` | Verificada |
+| HARD-01 | M8 Mala configuración | `android:allowBackup="false"` y permisos mínimos explícitos (internet, red, cámara, imágenes, ubicación) | `AndroidManifest.xml` | Verificada |
 
 ### 8.2 Pruebas de penetración ejecutadas (automatizadas)
 
@@ -357,7 +357,7 @@ adb exec-out run-as cl.ipss.moviles.evu3.taskmaster cat shared_prefs/TaskMasterS
 
 ### 8.3 Auditoría de dependencias (`npm audit`)
 
-**Estado:** ✅ Ejecutada
+**Estado:** Ejecutada
 
 | Medición | Línea base (`audit-antes.json`, Angular 18) | Estado actual (Angular 20.3) | Variación |
 | :--- | :---: | :---: | :---: |
